@@ -1,0 +1,15 @@
+# Local model and engine assets
+/engine/
+/model/
+# Local credentials and generated files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

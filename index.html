@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>离线翻译 · 工业增强版</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div><div class="brand">离线翻译 <span class="version">V2.0</span></div><div class="muted">英语 → 简体中文 · 工业增强版</div></div>
+    <div class="local"><i></i> 本机运行 · 无需联网</div>
+  </header>
+  <section class="statusbar" aria-live="polite">
+    <span id="status-dot" class="dot loading"></span>
+    <span id="status">正在启动…</span>
+    <progress id="progress" value="0" max="100" aria-label="任务进度"></progress>
+    <button id="retry" class="quiet" hidden type="button">重启引擎</button>
+  </section>
+  <section class="workspace">
+    <div class="pane">
+      <div class="panehead"><label for="src">英文原文</label><span id="count" class="muted">0 / 100,000</span></div>
+      <textarea id="src" spellcheck="false" placeholder="粘贴或输入英文文本…"></textarea>
+      <div class="panefoot"><button id="sample" type="button" class="quiet">载入示例</button><button id="clear" type="button" class="quiet">清空</button></div>
+    </div>
+    <div class="pane output">
+      <div class="panehead"><label for="dst">中文译文</label><span class="muted" id="elapsed"></span></div>
+      <textarea id="dst" readonly placeholder="译文将在此显示…"></textarea>
+      <div class="panefoot"><button id="save" type="button" class="quiet" disabled>保存 TXT</button><button id="copy" type="button" class="quiet" disabled>复制译文</button></div>
+    </div>
+  </section>
+  <section class="actions">
+    <div class="options">
+      <label class="option"><input id="industrial" type="checkbox" checked> 工业术语优化</label>
+      <label class="option"><input id="numbers" type="checkbox" checked> 复合英文数字预处理</label>
+    </div>
+    <div class="run"><button id="cancel" type="button" class="secondary" hidden>取消</button><button id="go" type="button" class="primary" disabled>翻译 <span>Ctrl + Enter</span></button></div>
+  </section>
+  <section class="quality" aria-live="polite">
+    <div class="quality-head"><div><h2>译文核查</h2><p id="summary" class="muted">翻译后自动比对数字与部分计量单位。</p></div><span id="quality-tag" class="flag neutral">待翻译</span></div>
+    <div id="details"></div>
+    <details id="changes" hidden><summary id="changes-title">查看优化记录</summary><ul id="changes-list"></ul></details>
+    <p class="notice">工业术语词库为有限规则，数字校验也不能保证语义正确。用于生产、SOP 或安全相关内容时，请人工核对原文、数字、单位和上下限。</p>
+  </section>
+  <footer>基于原样品的 Bergamot WASM 引擎与英译中模型 · 翻译内容不会发送给服务端。</footer>
+</main>
+</body>
+</html>

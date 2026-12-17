@@ -1,0 +1,31 @@
+OfflineTranslator V2.0 regression test output
+Environment: local Linux / Node.js worker_threads with browser worker adapter and real Python HTTP server.
+No real Windows or full browser UI session was available.
+v24.24.0
+Python 3.12.16
+
+PASS compound numbers: targeted normalization and complex-case exclusions
+PASS quality checks and glossary toggle
+PASS UI logic: single-job gating, stale-result clearing, control-character validation, cancellation and reload
+PASS real HTTP server: working-directory independence, MIME, restricted routes, POST denied, host validation
+INFO init heap: 234291200
+PASS original engine and all four models initialized over local HTTP inside a worker thread
+INFO corrected sample:
+导出分布图并应用筛选器。
+镜腿麦克风站的噪声底测试未通过。
+在测量麦克风响应前禁用主动降噪（ANC）。
+良率在重新测试后跌破了规格下限。
+123个单位通过。
+将扭矩设置为0.25 N·m,而不是2.5 N·m。
+INFO changes: 6 1 warnings: 0
+PASS real model: industrial glossary, 123 correction, numbers, units, newline preservation
+INFO raw model: 一百二十二个单位通过了。
+PASS original model behavior available with optimizations off
+PASS blank lines preserved
+INFO long chars: 13300 elapsed ms: 4709 main ticks: 310 progress events: 30
+PASS long text: live main-thread timer and incremental progress during worker processing
+INFO 120 repeat translations: heap before 345178112 after 345178112
+PASS 120 consecutive translations without crash
+PASS worker rejects NUL instead of silently truncating
+PASS worker restart after invalid input
+ALL PASSED: 12
